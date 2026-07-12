@@ -1,0 +1,26 @@
+code,name,description,contentDescription,rating,categoryCode
+PROD-NAAN,Naan Bread,Classic Indian flatbread baked in a tandoor oven,Soft and fluffy naan bread made with white flour and yogurt. Ideal for dipping in curries and sauces.,4.5,CAT-BREAD
+PROD-ROTI,Whole Wheat Roti,Traditional whole wheat Indian flatbread,Made from 100% stone-ground whole wheat flour. Thin and soft texture perfect for everyday meals.,4.3,CAT-BREAD
+PROD-PITA,Pita Bread,Mediterranean pocket bread,Light and airy pita bread with a soft pocket perfect for filling with falafel or hummus.,4.2,CAT-BREAD
+PROD-CIAB,Ciabatta Roll,Italian style ciabatta bread roll,Crusty Italian bread roll with an open crumb structure and chewy texture. Ideal for sandwiches.,4.4,CAT-BREAD
+PROD-BAGUETTE,French Baguette,Classic French bread stick,Traditional French baguette with a crispy golden crust and soft interior. Baked fresh daily.,4.6,CAT-BREAD
+PROD-SOURDOUGH,Sourdough Loaf,Artisan sourdough bread,Naturally leavened sourdough with a tangy flavor profile and chewy texture. 48-hour fermentation.,4.7,CAT-BREAD
+PROD-PARATHA,Layered Paratha,Flaky Indian layered bread,Multi-layered whole wheat paratha with buttery texture. Pan-fried to golden perfection.,4.1,CAT-BREAD
+PROD-CROIS,Butter Croissant,French style butter croissant,Flaky and buttery croissant made with premium European butter. 72 layers of laminated dough.,4.8,CAT-PASTRY
+PROD-MUFFIN,Blueberry Muffin,Fresh blueberry muffin,Moist and fluffy muffin packed with fresh blueberries and topped with a sugar crumble.,4.3,CAT-PASTRY
+PROD-DANISH,Apple Danish,Danish pastry with apple filling,Flaky pastry filled with spiced apple compote and drizzled with vanilla glaze.,4.4,CAT-PASTRY
+PROD-ECLAIR,Chocolate Eclair,French choux pastry with chocolate,Classic eclair filled with vanilla cream and topped with dark chocolate ganache.,4.5,CAT-PASTRY
+PROD-SCONE,Plain Scone,Traditional British scone,Lightly sweetened scone with a tender crumb. Perfect with clotted cream and jam.,4.2,CAT-PASTRY
+PROD-MILK,Whole Milk 1L,Fresh whole milk,Pasteurized whole milk sourced from local farms. Rich and creamy with 3.5% fat content.,4.0,CAT-DAIRY
+PROD-BUTTER,Unsalted Butter 250g,Premium unsalted butter,European-style cultured butter made from cream. Perfect for baking and cooking.,4.5,CAT-DAIRY
+PROD-YOGURT,Natural Yogurt 500g,Plain natural yogurt,Thick and creamy natural yogurt with live cultures. No added sugar or preservatives.,4.3,CAT-DAIRY
+PROD-CHEESE,Cheddar Cheese Block,Mature cheddar cheese,Aged 12 months for a sharp and complex flavor. Made from pasteurized cow's milk.,4.6,CAT-DAIRY
+PROD-CHIPS,Potato Chips Sea Salt,Classic salted potato chips,Thin-cut potato chips cooked in sunflower oil with a touch of sea salt.,3.9,CAT-SNACKS
+PROD-CHOC,Dark Chocolate Bar 100g,70% dark chocolate bar,Rich dark chocolate made from single-origin cocoa beans. Smooth and intense flavor.,4.7,CAT-SNACKS
+PROD-FLOUR,All Purpose Flour 1kg,White all-purpose flour,Finely milled wheat flour suitable for bread baking pastries and general cooking.,4.1,CAT-BAKE
+PROD-YEAST,Active Dry Yeast 7g,Baking yeast sachet,Fast-acting dry yeast for bread and pastry making. One sachet per 500g flour.,4.0,CAT-BAKE
+PROD-SUGAR,Granulated Sugar 1kg,White granulated sugar,Pure cane sugar with fine granules. Essential pantry staple for baking and beverages.,3.8,CAT-BAKE
+PROD-PIZZA-F,Frozen Pizza Margherita,Classic frozen margherita pizza,Stone-baked pizza base with tomato sauce and mozzarella cheese. Ready in 12 minutes.,4.0,CAT-FROZEN
+PROD-ICECREAM,Vanilla Ice Cream 500ml,Classic vanilla ice cream,Creamy vanilla ice cream made with real vanilla beans and fresh cream.,4.4,CAT-FROZEN
+PROD-JUICE,Orange Juice 1L,Fresh squeezed orange juice,100% pure orange juice not from concentrate. Rich in vitamin C.,4.2,CAT-BEVERAGES
+PROD-WATER,Sparkling Water 750ml,Natural sparkling mineral water,Naturally carbonated mineral water from mountain springs. Zero calories.,4.0,CAT-BEVERAGES

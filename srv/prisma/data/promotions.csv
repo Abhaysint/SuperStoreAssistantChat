@@ -1,0 +1,9 @@
+productCode,storeCode,title,discount,startDate,endDate
+PROD-NAAN,STORE-HQ,Summer Flatbread Festival,15,2025-06-01,2025-09-30
+PROD-ROTI,STORE-HQ,Healthy Bread Week,10,2025-07-01,2025-07-31
+PROD-CROIS,STORE-HQ,French Breakfast Special,20,2025-07-01,2025-08-31
+PROD-CROIS,STORE-NORTH,French Breakfast Special,20,2025-07-01,2025-08-31
+PROD-SOURDOUGH,STORE-HQ,Artisan Bread Month,12,2025-06-15,2025-07-15
+PROD-MILK,STORE-HQ,Back to School Dairy Deal,8,2025-08-01,2025-09-15
+PROD-PIZZA-F,STORE-HQ,Frozen Food Friday,25,2025-07-01,2025-12-31
+PROD-CHOC,STORE-HQ,Sweet Treats Weekend,10,2025-07-05,2025-07-07

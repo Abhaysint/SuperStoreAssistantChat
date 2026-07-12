@@ -1,0 +1,120 @@
+# =============================================================================
+# VSA Corp Store Assistant — Open-Source Local Stack
+# Replaces: SAP BTP (HANA · AI Core · CAP · Approuter · XSUAA · MTA)
+# Run: docker compose up -d
+# =============================================================================
+
+services:
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # PostgreSQL 16 + pgvector
+  # Replaces: SAP HANA Cloud (relational + vector)
+  # ─────────────────────────────────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: vsa_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER:-vsa_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vsa_secret}
+      POSTGRES_DB:       ${POSTGRES_DB:-vsa_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-pgvector.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test:     ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vsa_user} -d ${POSTGRES_DB:-vsa_db}"]
+      interval: 5s
+      timeout:  5s
+      retries:  10
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Ollama — Local LLM Inference Server
+  # Replaces: SAP AI Core (Anthropic / Bedrock gateway)
+  # ─────────────────────────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: vsa_ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Node.js / Fastify — Service Layer (Tier 1)
+  # Replaces: SAP CAP (CDS + OData v4 + TypeScript handlers)
+  # ─────────────────────────────────────────────────────────────────────────
+  srv:
+    build:
+      context:    ./srv
+      dockerfile: Dockerfile
+      target:     production
+    container_name: vsa_srv
+    restart: unless-stopped
+    environment:
+      DATABASE_URL:   postgresql://${POSTGRES_USER:-vsa_user}:${POSTGRES_PASSWORD:-vsa_secret}@postgres:5432/${POSTGRES_DB:-vsa_db}
+      AI_AGENTS_URL:  http://ai-agents:8000
+      OLLAMA_BASE_URL: http://ollama:11434
+      JWT_SECRET:     ${JWT_SECRET:-local-dev-secret-minimum-32-characters}
+      JWT_EXPIRY:     ${JWT_EXPIRY:-24h}
+      NODE_ENV:       ${NODE_ENV:-production}
+      LOG_LEVEL:      ${LOG_LEVEL:-info}
+      PORT:           3000
+    ports:
+      - "${SRV_PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Python FastAPI + LangGraph — AI Layer (Tier 2)
+  # Mostly unchanged — only llm_factory.py provider swapped to Ollama
+  # ─────────────────────────────────────────────────────────────────────────
+  ai-agents:
+    build:
+      context:    ./ai-agents
+      dockerfile: Dockerfile
+    container_name: vsa_ai_agents
+    restart: unless-stopped
+    environment:
+      CAP_SRV_URL:     http://srv:3000
+      OLLAMA_BASE_URL: http://ollama:11434
+      ROUTER_MODEL:    ${ROUTER_MODEL:-qwen2.5:14b}
+      AGENT_MODEL:     ${AGENT_MODEL:-llama3.1:8b}
+      LIGHT_MODEL:     ${LIGHT_MODEL:-llama3.2:3b}
+      EMBED_MODEL:     ${EMBED_MODEL:-nomic-embed-text}
+      MAX_MEMORY_MESSAGES: ${MAX_MEMORY_MESSAGES:-20}
+      PORT:            8000
+      LOG_LEVEL:       ${LOG_LEVEL:-info}
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "${AI_PORT:-8000}:8000"
+    depends_on:
+      - srv
+      - ollama
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # Nginx — Reverse Proxy + Static File Server
+  # Replaces: SAP Approuter (@sap/approuter)
+  # ─────────────────────────────────────────────────────────────────────────
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: vsa_nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./app/chatbotui/frontend/dist:/usr/share/nginx/html:ro
+      - ./app/ragui/frontend/dist:/usr/share/nginx/html/rag:ro
+    depends_on:
+      - srv
+      - ai-agents
+
+volumes:
+  postgres_data:
+    name: vsa_postgres_data
+  ollama_data:
+    name: vsa_ollama_data

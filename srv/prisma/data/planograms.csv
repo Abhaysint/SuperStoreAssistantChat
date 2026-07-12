@@ -1,0 +1,21 @@
+productCode,storeCode,segment,shelf,position,facing
+PROD-NAAN,STORE-HQ,Bakery Aisle,Shelf A,1,3
+PROD-NAAN,STORE-NORTH,Bakery Aisle,Shelf A,1,2
+PROD-NAAN,STORE-SOUTH,Bakery Aisle,Shelf A,1,3
+PROD-ROTI,STORE-HQ,Bakery Aisle,Shelf A,2,3
+PROD-ROTI,STORE-SOUTH,Bakery Aisle,Shelf A,2,2
+PROD-PITA,STORE-HQ,Bakery Aisle,Shelf A,3,2
+PROD-CIAB,STORE-HQ,Bakery Aisle,Shelf B,1,2
+PROD-BAGUETTE,STORE-HQ,Bakery Aisle,Shelf B,2,2
+PROD-SOURDOUGH,STORE-HQ,Bakery Aisle,Shelf B,3,1
+PROD-PARATHA,STORE-HQ,Bakery Aisle,Shelf C,1,2
+PROD-CROIS,STORE-HQ,Pastry Section,Shelf A,1,4
+PROD-CROIS,STORE-NORTH,Pastry Section,Shelf A,1,3
+PROD-MUFFIN,STORE-HQ,Pastry Section,Shelf A,2,3
+PROD-DANISH,STORE-HQ,Pastry Section,Shelf B,1,2
+PROD-ECLAIR,STORE-HQ,Pastry Section,Shelf B,2,2
+PROD-SCONE,STORE-HQ,Pastry Section,Shelf B,3,3
+PROD-MILK,STORE-HQ,Dairy Cooler,Shelf A,1,4
+PROD-BUTTER,STORE-HQ,Dairy Cooler,Shelf A,2,2
+PROD-YOGURT,STORE-HQ,Dairy Cooler,Shelf B,1,3
+PROD-CHEESE,STORE-HQ,Dairy Cooler,Shelf B,2,2

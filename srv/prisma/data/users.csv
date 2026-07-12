@@ -1,0 +1,9 @@
+email,firstname,lastname,role,storeCode
+admin@vsacorp.com,Admin,User,ADMIN,STORE-HQ
+manager.berlin@vsacorp.com,Hans,Mueller,STORE_MANAGER,STORE-HQ
+manager.hamburg@vsacorp.com,Anna,Schmidt,STORE_MANAGER,STORE-NORTH
+manager.munich@vsacorp.com,Karl,Weber,STORE_MANAGER,STORE-SOUTH
+john.doe@vsacorp.com,John,Doe,EMPLOYEE,STORE-HQ
+jane.smith@vsacorp.com,Jane,Smith,EMPLOYEE,STORE-HQ
+peter.jones@vsacorp.com,Peter,Jones,EMPLOYEE,STORE-NORTH
+lisa.brown@vsacorp.com,Lisa,Brown,EMPLOYEE,STORE-SOUTH

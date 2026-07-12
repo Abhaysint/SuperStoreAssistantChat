@@ -1,0 +1,29 @@
+# =============================================================================
+# VSA Corp Store Assistant — Dev Overrides
+# Run: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+# =============================================================================
+
+services:
+
+  ollama:
+    # ── Uncomment for NVIDIA GPU acceleration ──────────────────────────────
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  srv:
+    build:
+      target: development
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./srv/src:/app/src:cached      # hot-reload in dev
+      - ./srv/prisma:/app/prisma:ro
+
+  ai-agents:
+    volumes:
+      - ./ai-agents:/app:cached        # hot-reload in dev
